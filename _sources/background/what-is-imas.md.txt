@@ -1,14 +1,37 @@
 # What is IMAS?
 
-The **Integrated Modelling & Analysis Suite (IMAS)** is ITER's framework for describing and
-exchanging fusion data. Its central idea is simple: if every code and every diagnostic describes
-its data in **the same, machine-independent structure**, codes can be chained, compared and
-reused across devices without writing a converter for each pair of them.
+The **Integrated Modelling & Analysis Suite (IMAS)** is the collection of physics software that
+supports ITER operations and research, as defined in the ITER Integrated Modelling Programme. It
+is used before experiments, to evaluate candidate plasma scenarios and help develop plasma
+control strategies, and after them, to analyse each discharge.
 
-IMAS has three layers: a **data model** (the Data Dictionary), a **data access library** (the
-Access Layer) with interfaces for several languages, and **tools** built on top of them.
+To make this possible, every code, diagnostic and tool in IMAS describes its data with **the
+same, machine-independent data model**. Simulation results and experimental measurements use
+the same structures, so codes can be chained, compared and reused across devices without
+writing a converter for each pair of them. The data model is not tied to ITER: it is used in
+production at WEST, existing experiments have mapped their data to it, and it can serve as a
+data standard for magnetic confinement fusion.
 
-## The Data Dictionary and IDSs
+IMAS is organised in three layers:
+
+::::{grid} 1
+:gutter: 1
+
+:::{grid-item-card} Applications
+Standalone physics codes, data-processing pipelines and coupled workflows, multi-machine databases.
+:::
+:::{grid-item-card} Generic tools
+Data access, storage and manipulation; visualisation; execution and management of simulations.
+:::
+:::{grid-item-card} Data model
+Machine-independent data structures (IDSs) defined by the Data Dictionary, with metadata and
+provenance; also the interface for coupling codes.
+:::
+::::
+
+Each layer builds on the one below it. The sections below go through them from the bottom up.
+
+## Data model: the Data Dictionary and IDSs
 
 The **Data Dictionary (DD)** is the data model. It defines a set of **Interface Data Structures
 (IDSs)**, each describing one physical system or one kind of result. The current version
@@ -30,6 +53,11 @@ The DD is versioned. Data always records which DD version it was written with, a
 can convert data between versions. Conventions such as COCOS (the sign and normalisation of
 magnetic quantities) are fixed by the DD, so codes don't need to guess them.
 
+The DD describes the IDSs as hierarchical XML schemas and changes under strict rules: *active*
+IDSs are stable, while *alpha* IDSs may still change. Changes are driven by requests from the
+community on the
+[Data Dictionary repository](https://github.com/iterorganization/IMAS-Data-Dictionary).
+
 Learn more:
 - {external+imas-dd:doc}`Data Dictionary user guide <intro>`, with the browsable
   {external+imas-dd:doc}`IDS reference <reference_ids>`
@@ -37,7 +65,12 @@ Learn more:
   {external+imas-dd:doc}`identifiers <identifiers>` and {external+imas-dd:doc}`COCOS <cocos>`
 - {external+imas-dd:doc}`Glossary <data_dictionary_glossary>`
 
-## The Access Layer: data entries, URIs and backends
+## Generic tools
+
+Because all IMAS data share one structure, the same tools work on data from any code and any
+device.
+
+### Data access: data entries, URIs and backends
 
 IDSs are stored in **data entries**. A data entry holds any number of IDSs, and several
 **occurrences** of the same IDS if needed (for instance two equilibrium reconstructions). A data
@@ -76,9 +109,7 @@ Learn more:
 - {external+imas-python:doc}`IMAS-Python introduction <intro>` and its
   {external+imas-python:doc}`netCDF support <netcdf>`
 
-## Tools built on IMAS
-
-Because all IMAS data share one structure, generic tools work on any of it:
+### Visualisation, validation and catalogues
 
 - [IDStools](https://imas-idstools.readthedocs.io/en/latest/): command-line tools to list,
   print, plot, compare and manipulate IDS data;
@@ -89,7 +120,12 @@ Because all IMAS data share one structure, generic tools work on any of it:
 - [SimDB](https://simdb.readthedocs.io/en/latest/): catalogue to publish, search and retrieve
   simulations.
 
-## Codes and workflows
+## Applications: codes and workflows
+
+Applications are where the physics happens: standalone physics codes, data-processing
+pipelines and coupled workflows, and multi-machine databases. They cover areas such as
+energetic particles, synthetic diagnostics, scrape-off layer and plasma–wall interaction, and
+heating and current drive.
 
 A code that reads its inputs from IDSs and writes its outputs to IDSs can be connected to any
 other such code. IMAS provides tools to go one step further and wrap codes as **actors** that
@@ -97,6 +133,17 @@ exchange IDSs in memory inside a **workflow**: [iWrap](https://iwrap.readthedocs
 generates actors from Fortran, C++ or Python codes, and
 [IMAS-MUSCLE3](https://imas-muscle3.readthedocs.io/en/latest/) couples them with the MUSCLE3
 coupling library. You don't need any of this to read and write IMAS data; it comes later.
+
+## A brief history
+
+- 2003: the EU Integrated Tokamak Modelling (ITM) task force starts working on a common data
+  ontology.
+- 2011: IMAS design and development starts at ITER, building on the ITM concepts.
+- 2015: first IMAS prototype (Data Dictionary 3.2.0, 30 IDSs).
+- 2017: the WEST tokamak uses IMAS in production for its plasma reconstruction chain.
+- 2024: last Data Dictionary 3 release (3.42.0, 81 IDSs) and introduction of version 4.
+- 2025: IMAS components start moving to [GitHub](https://github.com/iterorganization) as open
+  source.
 
 ## Where to go next
 

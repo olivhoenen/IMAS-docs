@@ -1,8 +1,12 @@
 # IMAS documentation hub
 
-**IMAS**, the Integrated Modelling & Analysis Suite, is the set of standards and open-source
-software used by ITER and the fusion community to describe, store and exchange experimental and
-simulation data in a common, machine-independent way.
+**IMAS**, the Integrated Modelling & Analysis Suite, is the physics software that supports ITER
+operations and research: it is used to prepare plasma scenarios and control strategies, and to
+analyse each discharge. It is built on a **machine-independent data model** that describes
+simulation and experimental data in the same way, so that codes, tools and data can be shared
+across devices. IMAS is open source and already used outside ITER, for example in production
+at the WEST tokamak and as a data standard supporting existing tokamaks data mapping activities
+and code benchmarking efforts.
 
 This site is the entry point: it explains the main ideas, shows short working examples, and
 points you to the full documentation of each IMAS component. Pick the path that matches what you
@@ -15,7 +19,8 @@ want to do.
 :link: background/what-is-imas
 :link-type: doc
 
-Learn what IMAS, IDSs, the Data Dictionary and the Access Layer are, and how they fit together.
+Learn how IMAS is organised: a common data model (the Data Dictionary and its IDSs), generic
+tools to access and use the data, and the applications built on them.
 :::
 
 :::{grid-item-card} Adapt your code to IMAS
